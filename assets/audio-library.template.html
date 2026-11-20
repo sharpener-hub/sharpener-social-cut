@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>คลังเสียง · Sharpener Social Cut</title>
+<style>
+:root{--ink:#0f172a;--mut:#64748b;--line:#e2e8f0;--acc:#0f2a5c;--hi:#fff7d6}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,"Noto Sans Thai",sans-serif;color:var(--ink);background:#f8fafc;padding-bottom:150px}
+.w{max-width:900px;margin:0 auto;padding:18px 14px}h1{font-size:22px;margin:0 0 4px}.sub{color:var(--mut);font-size:13px;margin:0 0 14px}
+h2{font-size:16px;margin:22px 0 8px}.row{display:flex;align-items:center;gap:10px;background:#fff;border:2px solid transparent;border-radius:12px;padding:10px 12px;margin-bottom:8px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.row.sel{border-color:var(--ink);background:var(--hi)}button{font:inherit;cursor:pointer}
+.play{width:40px;height:40px;border-radius:50%;border:0;background:var(--acc);color:#fff;font-size:14px;flex:none}
+.play[aria-pressed=true]{background:#b45309}.meta{flex:1;min-width:0}.t{font-weight:600}.d{font-size:12px;color:var(--mut)}
+.pick{width:22px;height:22px;flex:none}.lic{font-size:11px;color:var(--mut)}
+.dock{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.95);border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom))}
+.dock .in{max-width:900px;margin:0 auto}.btn{border:0;border-radius:999px;padding:10px 18px;background:var(--ink);color:#fff;font-weight:600}.btn.g{background:#e2e8f0;color:var(--ink)}
+textarea{width:100%;height:90px;margin-top:8px;font:12px monospace}footer{color:var(--mut);font-size:12px;margin-top:24px}
+</style></head><body><div class="w">
+<h1>คลังเสียง</h1>
+<p class="sub">กด ▶ เพื่อฟัง ติ๊กเพื่อเลือก แล้วกด "คัดลอกคำสั่ง" นำไปวางในแชทให้ AI ใส่ในคลิป · เพลงพื้นหลังเลือกได้ 1 เพลง · เสียงเอฟเฟกต์เลือกได้หลายอัน</p>
+<h2>เพลงพื้นหลัง (ลูปได้)</h2><div id="beds"></div>
+<h2>เสียงเอฟเฟกต์</h2><div id="sfx"></div>
+<footer>เสียงทั้งหมดสร้างโดย Sharpener ด้วยโค้ด เป็นเสียงสังเคราะห์พื้นฐาน เหมาะเป็นพื้นหลังเบาๆ ใต้เสียงพูด · Sharpener Social Cut · Sharpener Creative Hub</footer>
+</div>
+<div class="dock"><div class="in"><div id="sum" style="font-size:13px">ยังไม่ได้เลือก</div>
+<div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="copy">คัดลอกคำสั่ง</button><button class="btn g" id="clr">ล้างที่เลือก</button><span id="msg" style="align-self:center;font-size:13px"></span></div>
+<textarea id="out" readonly aria-label="ข้อความที่จะคัดลอก"></textarea></div></div>
+<script>
+const ITEMS={{DATA}};
+const st={bed:null,sfx:new Set()};let cur=null,curId=null;const au=new Audio();
+const fmt=s=>s<1?s.toFixed(2)+" วิ":s.toFixed(1)+" วิ";
+function stop(){au.pause();au.currentTime=0;document.querySelectorAll(".play").forEach(b=>{b.setAttribute("aria-pressed","false");b.textContent="▶"});curId=null}
+function row(it){const r=document.createElement("div");r.className="row";r.dataset.id=it.id;
+r.innerHTML='<button class="play" aria-pressed="false" aria-label="ฟัง '+it.th+'">▶</button><div class="meta"><div class="t"></div><div class="d"></div><div class="lic"></div></div><input class="pick" type="'+(it.kind==="bed"?"radio":"checkbox")+'" name="'+(it.kind==="bed"?"bed":it.id)+'" aria-label="เลือก '+it.th+'">';
+r.querySelector(".t").textContent=it.th+" ("+it.id+")";r.querySelector(".d").textContent=fmt(it.duration_s)+" · "+it.use+(it.tags&&it.kind==="bed"?" · "+it.tags.join(", "):"");
+r.querySelector(".lic").textContent="ไลเซนส์: "+it.license+(it.attribution?" · "+it.attribution:"");
+const pb=r.querySelector(".play");pb.onclick=()=>{if(curId===it.id){stop();return}stop();au.src=it.file;au.loop=!!it.loop;au.play().catch(()=>{});curId=it.id;pb.setAttribute("aria-pressed","true");pb.textContent="■"};
+const pk=r.querySelector(".pick");pk.onchange=()=>{if(it.kind==="bed"){st.bed=it.id}else{pk.checked?st.sfx.add(it.id):st.sfx.delete(it.id)}paint()};
+pk.onclick=e=>{if(it.kind==="bed"&&st.bed===it.id&&!pk.dataset.skip){}};
+return r}
+au.onended=stop;
+ITEMS.forEach(it=>document.getElementById(it.kind==="bed"?"beds":"sfx").appendChild(row(it)));
+function text(){const by=Object.fromEntries(ITEMS.map(i=>[i.id,i]));const L=["Sharpener Audio — เสียงที่ฉันเลือก"];
+L.push("เพลงพื้นหลัง: "+(st.bed?by[st.bed].th+" (id: "+st.bed+", ไฟล์ assets/"+by[st.bed].file+") — ลูปต่อเนื่อง ลดเสียงให้เบากว่าเสียงพูด":"ไม่ใช้"));
+L.push("เสียงเอฟเฟกต์:");if(!st.sfx.size)L.push("  - ไม่ใช้");st.sfx.forEach(id=>L.push("  - "+by[id].th+" (id: "+id+", ไฟล์ assets/"+by[id].file+") ใช้ตอน: "+by[id].use));
+L.push("หมายเหตุ: ถ้าจะวางตรงจุดไหนเป็นพิเศษ ให้ระบุเพิ่มตรงนี้ → ");return L.join("\n")}
+function paint(){document.querySelectorAll(".row").forEach(r=>{const id=r.dataset.id,it=ITEMS.find(x=>x.id===id);r.classList.toggle("sel",it.kind==="bed"?st.bed===id:st.sfx.has(id))});
+document.getElementById("sum").textContent="เพลงพื้นหลัง: "+(st.bed?ITEMS.find(x=>x.id===st.bed).th:"-")+" · เอฟเฟกต์: "+st.sfx.size+" อัน";document.getElementById("out").value=text()}
+document.getElementById("clr").onclick=()=>{st.bed=null;st.sfx.clear();document.querySelectorAll(".pick").forEach(p=>p.checked=false);paint()};
+document.getElementById("copy").onclick=async()=>{const t=text(),m=document.getElementById("msg");try{await navigator.clipboard.writeText(t);m.textContent="คัดลอกแล้ว นำไปวางในแชทได้เลย"}catch(e){const o=document.getElementById("out");o.select();try{document.execCommand("copy");m.textContent="คัดลอกแล้ว"}catch(_){m.textContent="คัดลอกเองจากช่องข้อความ"}}};
+paint();
+</script></body></html>

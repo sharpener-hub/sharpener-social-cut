@@ -1,0 +1,5 @@
+{
+  "_readme": "ใส่ไฟล์เสียงเพิ่มเองได้ใน items โดยวางไฟล์ไว้ที่ assets/audio/ แล้วรัน python3 scripts/build_audio_library.py ทุกไฟล์ต้องกรอกครบ: id, kind(sfx|bed), th, file, duration_s, license, source, redistribution(true|false) ถ้า license เป็น CC-BY ต้องมี attribution ไฟล์ที่ redistribution=false จะไม่ถูกรวมในชุดแจก",
+  "allowed_licenses": ["original", "CC0", "public-domain", "CC-BY"],
+  "items": []
+}

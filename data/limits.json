@@ -1,0 +1,43 @@
+{
+  "_readme": "ตัวเลขทั้งหมดอยู่ที่ไฟล์นี้ไฟล์เดียว แก้ที่นี่เมื่อแพลตฟอร์มเปลี่ยน ไม่ต้องแก้ SKILL.md หรือสคริปต์ อัปเดต last_verified ทุกครั้งที่ตรวจ",
+  "last_verified": "2026-11-19",
+  "stale_after_days": 60,
+  "house_rules": {
+    "hashtags_max": 5,
+    "note": "กฎของ Sharpener: แฮชแท็กไม่เกิน 5 ทุกแพลตฟอร์ม แม้บางแพลตฟอร์มไม่มีเพดานทางการ"
+  },
+  "platforms": {
+    "instagram": {
+      "caption_max": 2200,
+      "caption_max_in_app": 2200,
+      "hashtags_max_official": 5,
+      "notes": "Instagram ประกาศจำกัด 5 แฮชแท็กต่อโพสต์/รีล (ธ.ค. 2025) ทยอยปล่อย บัญชีเก่าบางบัญชียังเห็นเพดาน 30 แฮชแท็กนับรวมแคปชันและคอมเมนต์ และนับรวมในเพดาน 2,200 ตัวอักษร",
+      "source": "https://www.businesstoday.in/technology/news/story/no-more-hashtag-stuffing-instagram-limits-hashtag-usage-to-just-5-per-reel-and-post-507444-2025-12-19",
+      "confidence": "medium"
+    },
+    "tiktok": {
+      "caption_max": 2200,
+      "caption_max_in_app": 4000,
+      "hashtags_max_official": null,
+      "notes": "แหล่งข้อมูลขัดกัน: เอกสารนักพัฒนา/เครื่องมือตั้งเวลาใช้ 2,200 สำหรับแคปชันวิดีโอ ส่วนโพสต์ในแอปรายงานว่าได้ถึง 4,000 จึงใช้ 2,200 เป็นค่าปลอดภัย และ 4,000 เมื่อเลือก --method in_app ไม่มีเพดานแฮชแท็กทางการ (ใช้กฎ house rule)",
+      "source": "https://adaptlypost.com/blog/tiktok-caption-character-limit",
+      "confidence": "low"
+    },
+    "facebook": {
+      "caption_max": 63206,
+      "caption_max_in_app": 63206,
+      "hashtags_max_official": null,
+      "feed_truncate_visible": 477,
+      "comment_max": 8000,
+      "notes": "โพสต์ได้สูงสุด 63,206 ตัวอักษร ฟีดตัดข้อความประมาณ 477 ตัวแล้วขึ้น 'ดูเพิ่มเติม' ส่วน 8,000 เป็นเพดานของคอมเมนต์ ไม่ใช่โพสต์",
+      "source": "https://app.ayrshare.com/docs/help-center/technical-support/character_limits",
+      "confidence": "medium"
+    }
+  },
+  "aspect_ratios": {
+    "vertical":   { "ratio": "9:16", "cover": [1080, 1920] },
+    "horizontal": { "ratio": "16:9", "cover": [1920, 1080] },
+    "square":     { "ratio": "1:1",  "cover": [1080, 1080] },
+    "portrait":   { "ratio": "4:5",  "cover": [1080, 1350] }
+  }
+}

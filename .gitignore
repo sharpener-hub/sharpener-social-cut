@@ -1,0 +1,7 @@
+# legal source files (keep local)
+legal-sources/
+*.pdf
+.DS_Store
+__pycache__/
+*.pyc
+.env

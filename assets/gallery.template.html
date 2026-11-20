@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sharpener Gallery — เลือกเอฟเฟกต์ สไตล์ และสี</title>
+<style>
+:root {
+  --ink:#0b1b38; --ink-soft:#4a5876; --bg:#f3f6fb; --card:#fff; --line:#d9e0ec; --yellow:#ffc21a;
+  --shadow:0 10px 26px rgba(11,27,56,.12),0 2px 5px rgba(11,27,56,.06);
+  --font-display:"Prompt","Noto Sans Thai","Sarabun","Leelawadee UI","Tahoma",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-display);font-size:15px;line-height:1.5;padding-bottom:150px}
+header{padding:20px 16px 8px;max-width:1100px;margin:0 auto}
+h1{font-size:22px;margin:0 0 4px}
+header p{margin:0;color:var(--ink-soft);font-size:14px}
+main{max-width:1100px;margin:0 auto;padding:0 16px}
+h2{font-size:17px;margin:26px 0 4px}
+.hint{color:var(--ink-soft);font-size:13px;margin:0 0 10px}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(2,1fr)}
+@media(min-width:640px){.grid{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:960px){.grid.st{grid-template-columns:repeat(5,1fr)}.grid.ef{grid-template-columns:repeat(3,1fr)}}
+.pick{all:unset;display:block;cursor:pointer;border-radius:16px;padding:6px 6px 8px;background:var(--card);border:2px solid transparent;box-shadow:0 1px 3px rgba(11,27,56,.08)}
+.pick:focus-visible{outline:3px solid #4a7bff;outline-offset:2px}
+.pick[aria-pressed="true"]{border-color:var(--ink);background:#fffbe9}
+.pick figcaption,.pick .cap{font-size:12.5px;line-height:1.35;margin:7px 4px 0;color:var(--ink-soft)}
+.pick .cap b{display:block;color:var(--ink);font-weight:600;font-size:13.5px}
+.pick .tick{float:right;margin:-2px 2px 0 0;width:20px;height:20px;border-radius:50%;background:var(--ink);color:#fff;font-size:12px;display:none;align-items:center;justify-content:center}
+.pick[aria-pressed="true"] .tick{display:flex}
+.pal{display:grid;gap:10px;grid-template-columns:repeat(2,1fr)}
+@media(min-width:640px){.pal{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:960px){.pal{grid-template-columns:repeat(4,1fr)}}
+.swatches{display:flex;height:34px;border-radius:10px;overflow:hidden;border:1px solid var(--line)}
+.swatches i{flex:1}
+.pal .pick .cap{display:flex;justify-content:space-between;gap:6px}
+.custom{margin-top:12px;background:var(--card);border-radius:16px;padding:12px;box-shadow:0 1px 3px rgba(11,27,56,.08)}
+.custom label{display:inline-flex;align-items:center;gap:6px;margin-right:14px;font-size:13px}
+.custom input[type=color]{width:38px;height:30px;border:1px solid var(--line);border-radius:6px;padding:0;background:#fff}
+.custom input[type=text]{width:100%;margin-top:10px;padding:9px 11px;border:1px solid var(--line);border-radius:10px;font:inherit}
+.preview{margin-top:12px;border-radius:16px;padding:18px;box-shadow:var(--shadow);display:none}
+.preview.on{display:block}
+.preview h3{margin:0 0 6px;font-size:20px}
+.preview p{margin:0 0 12px;font-size:14px}
+.preview .btn{display:inline-block;padding:8px 16px;border-radius:999px;font-weight:600;font-size:14px}
+.preview .bar{height:6px;border-radius:3px;margin-top:14px}
+.dock{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom));z-index:9}
+.dock .in{max-width:1100px;margin:0 auto}
+.sum{font-size:13px;margin:0 0 8px;color:var(--ink-soft)}
+.sum b{color:var(--ink)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.btn2{all:unset;cursor:pointer;background:var(--ink);color:#fff;padding:9px 16px;border-radius:999px;font-weight:600;font-size:14px}
+.btn2.ghost{background:#eef2f8;color:var(--ink)}
+.btn2:focus-visible{outline:3px solid #4a7bff;outline-offset:2px}
+.msg{font-size:12.5px;color:#0b6b3a}
+details{margin-top:8px}
+summary{cursor:pointer;font-size:13px;color:var(--ink-soft)}
+textarea{width:100%;height:130px;margin-top:6px;padding:9px;border:1px solid var(--line);border-radius:10px;font:13px/1.45 ui-monospace,Menlo,Consolas,monospace}
+.note{margin:26px 0 0;font-size:12.5px;color:var(--ink-soft)}
+{{TILES_CSS}}
+</style>
+</head>
+<body>
+<header>
+  <h1>เลือกเอฟเฟกต์ สไตล์ และสี</h1>
+  <p>แตะเพื่อเลือก แล้วกด "คัดลอกคำสั่ง" นำไปวางในแชทให้ AI ทำตาม · ตัวอย่างเป็นภาพวาดจำลองด้วยโค้ด งานจริงทำได้ละเอียดกว่านี้</p>
+  <div class="row" style="margin-top:8px"><button class="btn2 ghost" id="pause" type="button" aria-pressed="false">หยุดการเคลื่อนไหว</button></div>
+</header>
+<main>
+  <h2>1. สไตล์ Motion <span class="hint" style="font-weight:400">เลือกได้ 1 แบบ คุมอารมณ์ทั้งคลิป</span></h2>
+  <div class="grid st" id="styles"></div>
+
+  <h2>2. โมชั่นกราฟิก <span class="hint" style="font-weight:400">แอนิเมชันสำเร็จรูป เลือกได้หลายอัน</span></h2>
+  <div class="grid ef" id="motions"></div>
+
+  <h2>3. เอฟเฟกต์พร้อมใช้ <span class="hint" style="font-weight:400">เลือกได้หลายอัน</span></h2>
+  <div class="grid ef" id="effects"></div>
+
+  <h2>4. สี <span class="hint" style="font-weight:400">เลือกชุดสี หรือใส่สีแบรนด์ของคุณเอง</span></h2>
+  <div class="pal" id="palettes"></div>
+  <div class="custom">
+    <b style="font-size:13.5px">สีแบรนด์ของฉัน</b>
+    <div style="margin-top:8px">
+      <label>พื้นหลัง <input type="color" id="c-bg" value="#ffffff"></label>
+      <label>ตัวหนังสือ <input type="color" id="c-text" value="#111111"></label>
+      <label>สีหลัก <input type="color" id="c-primary" value="#1457b8"></label>
+      <label>สีเน้น <input type="color" id="c-accent" value="#e08a00"></label>
+    </div>
+    <button class="btn2 ghost" id="use-custom" type="button" style="margin-top:10px" aria-pressed="false">ใช้สีแบรนด์ของฉัน</button>
+    <input type="text" id="note" placeholder="หมายเหตุเพิ่มเติมถึง AI (ไม่บังคับ) เช่น ความรู้สึกที่อยากได้ ห้ามใช้สีอะไร">
+  </div>
+  <div class="preview" id="preview" aria-live="polite"></div>
+  <p class="note">ชุดสีเป็นตัวอย่างให้เลือกเริ่มต้น ผ่านการตรวจความต่างของสีตัวหนังสือกับพื้นหลังแล้ว แต่ควรดูผลบนงานจริงก่อนใช้ ถ้าลูกค้ามีสีแบรนด์อยู่แล้ว ให้ใช้สีของลูกค้า</p>
+</main>
+<footer style="max-width:1100px;margin:24px auto 130px;padding:0 14px;font-size:12px;color:#64748b">Sharpener Social Cut · Sharpener Creative Hub</footer>
+<div class="dock"><div class="in">
+  <p class="sum" id="sum">ยังไม่ได้เลือก</p>
+  <div class="row">
+    <button class="btn2" id="copy" type="button">คัดลอกคำสั่ง</button>
+    <button class="btn2 ghost" id="clear" type="button">ล้างที่เลือก</button>
+    <span class="msg" id="msg" role="status"></span>
+  </div>
+  <details><summary>ดูข้อความที่จะคัดลอก (คัดลอกเองได้ถ้าปุ่มไม่ทำงาน)</summary><textarea id="out" readonly></textarea></details>
+</div></div>
+<script>
+"use strict";
+var DATA = {{DATA}};
+var state = { style: null, motions: [], effects: [], palette: null, custom: false };
+var $ = function (id) { return document.getElementById(id); };
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function find(list,id){for(var i=0;i<list.length;i++){if(list[i].id===id)return list[i];}return null;}
+
+function tileCard(item, kind) {
+  var b = document.createElement("button");
+  b.type = "button"; b.className = "pick fx"; b.setAttribute("aria-pressed", "false");
+  b.dataset.id = item.id; b.dataset.kind = kind;
+  b.setAttribute("aria-label", item.en + " " + item.th);
+  b.innerHTML = '<span class="tick" aria-hidden="true">✓</span><div class="tile ' + item.cls + '" aria-hidden="true">' + item.inner +
+    '</div><div class="cap"><b>' + esc(item.en) + '</b>' + esc(item.th) + '</div>';
+  b.addEventListener("click", function () { toggle(kind, item.id); });
+  return b;
+}
+function palCard(p) {
+  var b = document.createElement("button");
+  b.type = "button"; b.className = "pick"; b.setAttribute("aria-pressed", "false");
+  b.dataset.id = p.id; b.dataset.kind = "palette"; b.setAttribute("aria-label", "ชุดสี " + p.th);
+  b.innerHTML = '<div class="swatches" aria-hidden="true"><i style="background:' + p.bg + '"></i><i style="background:' + p.soft + '"></i><i style="background:' + p.primary + '"></i><i style="background:' + p.accent + '"></i><i style="background:' + p.text + '"></i></div>' +
+    '<div class="cap"><span><b>' + esc(p.th) + '</b></span><span class="tick" style="position:static;float:none;margin:0" aria-hidden="true">✓</span></div>';
+  b.addEventListener("click", function () { toggle("palette", p.id); });
+  return b;
+}
+function toggle(kind, id) {
+  if (kind === "style") state.style = (state.style === id) ? null : id;
+  else if (kind === "motion") { var j = state.motions.indexOf(id); if (j >= 0) state.motions.splice(j, 1); else state.motions.push(id); }
+  else if (kind === "effect") { var i = state.effects.indexOf(id); if (i >= 0) state.effects.splice(i, 1); else state.effects.push(id); }
+  else if (kind === "palette") { state.custom = false; state.palette = (state.palette === id) ? null : id; }
+  render();
+}
+function customPalette() {
+  return { id: "custom", th: "สีแบรนด์ของฉัน", bg: $("c-bg").value, text: $("c-text").value, primary: $("c-primary").value, accent: $("c-accent").value, soft: $("c-bg").value };
+}
+function currentPalette() {
+  if (state.custom) return customPalette();
+  return state.palette ? find(DATA.palettes, state.palette) : null;
+}
+function lum(h){var c=[1,3,5].map(function(i){var v=parseInt(h.substr(i,2),16)/255;return v<=0.03928?v/12.92:Math.pow((v+0.055)/1.055,2.4);});return 0.2126*c[0]+0.7152*c[1]+0.0722*c[2];}
+function contrast(a,b){var x=lum(a),y=lum(b);return (Math.max(x,y)+0.05)/(Math.min(x,y)+0.05);}
+
+function buildText() {
+  var L = ["Sharpener Gallery — ตัวเลือกที่ฉันเลือก"];
+  var st = state.style && find(DATA.styles, state.style);
+  L.push("สไตล์: " + (st ? st.id + " (" + st.en + " / " + st.th + ")" : "ยังไม่เลือก ให้เสนอ 2–3 แบบที่เข้ากับงาน"));
+  var mo = state.motions.map(function (id) { var m = find(DATA.motions, id); return m.id + " (" + m.th + ")"; });
+  L.push("โมชั่นกราฟิก: " + (mo.length ? mo.join(", ") : "ไม่ระบุ"));
+  var ef = state.effects.map(function (id) { var e = find(DATA.effects, id); return e.id + " (" + e.th + ")"; });
+  L.push("เอฟเฟกต์: " + (ef.length ? ef.join(", ") : "ไม่ระบุ"));
+  var p = currentPalette();
+  if (p) {
+    L.push("สี: " + p.th + (p.id !== "custom" ? " (id: " + p.id + ")" : "") + " — พื้นหลัง " + p.bg + " · ตัวหนังสือ " + p.text + " · สีหลัก " + p.primary + " · สีเน้น " + p.accent + (p.id !== "custom" ? " · สีอ่อน " + p.soft : ""));
+    var cr = contrast(p.text, p.bg);
+    if (cr < 4.5) L.push("คำเตือนสี: ตัวหนังสือกับพื้นหลังต่างกันแค่ " + cr.toFixed(1) + ":1 (ควรอย่างน้อย 4.5:1) ให้ปรับก่อนใช้");
+  } else L.push("สี: ยังไม่เลือก ให้ถามหรือใช้สีจาก Brand Brief");
+  var n = $("note").value.trim();
+  if (n) L.push("หมายเหตุ: " + n);
+  return L.join("\n");
+}
+function render() {
+  var pressed = {};
+  state.effects.forEach(function (id) { pressed["effect:" + id] = true; });
+  state.motions.forEach(function (id) { pressed["motion:" + id] = true; });
+  if (state.style) pressed["style:" + state.style] = true;
+  if (state.palette && !state.custom) pressed["palette:" + state.palette] = true;
+  document.querySelectorAll(".pick").forEach(function (b) {
+    b.setAttribute("aria-pressed", pressed[b.dataset.kind + ":" + b.dataset.id] ? "true" : "false");
+  });
+  $("use-custom").setAttribute("aria-pressed", state.custom ? "true" : "false");
+  $("use-custom").textContent = state.custom ? "กำลังใช้สีแบรนด์ของฉัน ✓" : "ใช้สีแบรนด์ของฉัน";
+  var st = state.style && find(DATA.styles, state.style), p = currentPalette();
+  var parts = [];
+  parts.push("สไตล์: <b>" + (st ? esc(st.th) : "-") + "</b>");
+  parts.push("โมชั่น: <b>" + (state.motions.length ? state.motions.length + " อัน" : "-") + "</b>");
+  parts.push("เอฟเฟกต์: <b>" + (state.effects.length ? state.effects.length + " อัน" : "-") + "</b>");
+  parts.push("สี: <b>" + (p ? esc(p.th) : "-") + "</b>");
+  $("sum").innerHTML = parts.join(" · ");
+  $("out").value = buildText();
+  var pv = $("preview");
+  if (p) {
+    pv.className = "preview on"; pv.style.background = p.bg; pv.style.color = p.text;
+    pv.innerHTML = "<h3>ตัวอย่างหัวข้อบนสีที่เลือก</h3><p>ข้อความเนื้อหาตัวอย่างบนพื้นหลังนี้ อ่านชัดหรือไม่</p>" +
+      '<span class="btn" style="background:' + p.primary + ";color:" + (contrast("#ffffff", p.primary) >= contrast("#000000", p.primary) ? "#ffffff" : "#000000") + '">ปุ่มสีหลัก</span> ' +
+      '<span class="btn" style="border:2px solid ' + p.accent + ";color:" + p.text + '">สีเน้น</span>' +
+      '<div class="bar" style="background:' + p.accent + '"></div>';
+  } else { pv.className = "preview"; pv.innerHTML = ""; }
+}
+function copyText() {
+  var t = buildText(), done = function (ok) {
+    $("msg").textContent = ok ? "คัดลอกแล้ว นำไปวางในแชทได้เลย" : "คัดลอกอัตโนมัติไม่ได้ เปิด 'ดูข้อความที่จะคัดลอก' แล้วคัดลอกเอง";
+    if (!ok) document.querySelector("details").open = true;
+  };
+  var fallback = function () {
+    var ta = $("out"); ta.value = t; ta.removeAttribute("readonly"); ta.focus(); ta.select();
+    var ok = false; try { ok = document.execCommand("copy"); } catch (e) {}
+    ta.setAttribute("readonly", ""); done(ok);
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(t).then(function () { done(true); }, fallback);
+  } else fallback();
+}
+DATA.styles.forEach(function (s) { $("styles").appendChild(tileCard(s, "style")); });
+DATA.motions.forEach(function (m) { $("motions").appendChild(tileCard(m, "motion")); });
+DATA.effects.forEach(function (e) { $("effects").appendChild(tileCard(e, "effect")); });
+DATA.palettes.forEach(function (p) { $("palettes").appendChild(palCard(p)); });
+$("copy").addEventListener("click", copyText);
+$("clear").addEventListener("click", function () { state = { style: null, motions: [], effects: [], palette: null, custom: false }; $("note").value = ""; $("msg").textContent = ""; render(); });
+$("use-custom").addEventListener("click", function () { state.custom = !state.custom; if (state.custom) state.palette = null; render(); });
+["c-bg","c-text","c-primary","c-accent"].forEach(function (id) { $(id).addEventListener("input", function () { if (state.custom) render(); }); });
+$("note").addEventListener("input", function () { $("out").value = buildText(); });
+$("pause").addEventListener("click", function () {
+  var on = document.body.classList.toggle("paused");
+  this.setAttribute("aria-pressed", on ? "true" : "false");
+  this.textContent = on ? "เล่นการเคลื่อนไหว" : "หยุดการเคลื่อนไหว";
+});
+render();
+</script>
+</body>
+</html>

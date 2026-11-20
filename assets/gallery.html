@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sharpener Gallery — เลือกเอฟเฟกต์ สไตล์ และสี</title>
+<style>
+:root {
+  --ink:#0b1b38; --ink-soft:#4a5876; --bg:#f3f6fb; --card:#fff; --line:#d9e0ec; --yellow:#ffc21a;
+  --shadow:0 10px 26px rgba(11,27,56,.12),0 2px 5px rgba(11,27,56,.06);
+  --font-display:"Prompt","Noto Sans Thai","Sarabun","Leelawadee UI","Tahoma",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-display);font-size:15px;line-height:1.5;padding-bottom:150px}
+header{padding:20px 16px 8px;max-width:1100px;margin:0 auto}
+h1{font-size:22px;margin:0 0 4px}
+header p{margin:0;color:var(--ink-soft);font-size:14px}
+main{max-width:1100px;margin:0 auto;padding:0 16px}
+h2{font-size:17px;margin:26px 0 4px}
+.hint{color:var(--ink-soft);font-size:13px;margin:0 0 10px}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(2,1fr)}
+@media(min-width:640px){.grid{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:960px){.grid.st{grid-template-columns:repeat(5,1fr)}.grid.ef{grid-template-columns:repeat(3,1fr)}}
+.pick{all:unset;display:block;cursor:pointer;border-radius:16px;padding:6px 6px 8px;background:var(--card);border:2px solid transparent;box-shadow:0 1px 3px rgba(11,27,56,.08)}
+.pick:focus-visible{outline:3px solid #4a7bff;outline-offset:2px}
+.pick[aria-pressed="true"]{border-color:var(--ink);background:#fffbe9}
+.pick figcaption,.pick .cap{font-size:12.5px;line-height:1.35;margin:7px 4px 0;color:var(--ink-soft)}
+.pick .cap b{display:block;color:var(--ink);font-weight:600;font-size:13.5px}
+.pick .tick{float:right;margin:-2px 2px 0 0;width:20px;height:20px;border-radius:50%;background:var(--ink);color:#fff;font-size:12px;display:none;align-items:center;justify-content:center}
+.pick[aria-pressed="true"] .tick{display:flex}
+.pal{display:grid;gap:10px;grid-template-columns:repeat(2,1fr)}
+@media(min-width:640px){.pal{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:960px){.pal{grid-template-columns:repeat(4,1fr)}}
+.swatches{display:flex;height:34px;border-radius:10px;overflow:hidden;border:1px solid var(--line)}
+.swatches i{flex:1}
+.pal .pick .cap{display:flex;justify-content:space-between;gap:6px}
+.custom{margin-top:12px;background:var(--card);border-radius:16px;padding:12px;box-shadow:0 1px 3px rgba(11,27,56,.08)}
+.custom label{display:inline-flex;align-items:center;gap:6px;margin-right:14px;font-size:13px}
+.custom input[type=color]{width:38px;height:30px;border:1px solid var(--line);border-radius:6px;padding:0;background:#fff}
+.custom input[type=text]{width:100%;margin-top:10px;padding:9px 11px;border:1px solid var(--line);border-radius:10px;font:inherit}
+.preview{margin-top:12px;border-radius:16px;padding:18px;box-shadow:var(--shadow);display:none}
+.preview.on{display:block}
+.preview h3{margin:0 0 6px;font-size:20px}
+.preview p{margin:0 0 12px;font-size:14px}
+.preview .btn{display:inline-block;padding:8px 16px;border-radius:999px;font-weight:600;font-size:14px}
+.preview .bar{height:6px;border-radius:3px;margin-top:14px}
+.dock{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom));z-index:9}
+.dock .in{max-width:1100px;margin:0 auto}
+.sum{font-size:13px;margin:0 0 8px;color:var(--ink-soft)}
+.sum b{color:var(--ink)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.btn2{all:unset;cursor:pointer;background:var(--ink);color:#fff;padding:9px 16px;border-radius:999px;font-weight:600;font-size:14px}
+.btn2.ghost{background:#eef2f8;color:var(--ink)}
+.btn2:focus-visible{outline:3px solid #4a7bff;outline-offset:2px}
+.msg{font-size:12.5px;color:#0b6b3a}
+details{margin-top:8px}
+summary{cursor:pointer;font-size:13px;color:var(--ink-soft)}
+textarea{width:100%;height:130px;margin-top:6px;padding:9px;border:1px solid var(--line);border-radius:10px;font:13px/1.45 ui-monospace,Menlo,Consolas,monospace}
+.note{margin:26px 0 0;font-size:12.5px;color:var(--ink-soft)}
+/* ตัวอย่างเอฟเฟกต์/สไตล์วาดจำลองด้วย CSS ล้วน (ไม่มีรูป ไม่เรียกเว็บภายนอก) */
+.fx { margin:0; min-width:0; }
+.fx .tile { position:relative; overflow:hidden; aspect-ratio:16/10; border-radius:14px; box-shadow:var(--shadow); display:flex; align-items:center; justify-content:center; font-family:var(--font-display); font-weight:700; isolation:isolate; }
+/* effects */
+.sp { background:#05070f; font-size:clamp(11px,3.2vw,17px); }
+.sp span { background:linear-gradient(100deg,#3b4258 30%,#fff 50%,#3b4258 70%); background-size:260% 100%; -webkit-background-clip:text; background-clip:text; color:transparent; animation:spw 3.2s ease-in-out infinite; text-align:center; }
+@keyframes spw { 0%{background-position:100% 0} 100%{background-position:0 0} }
+.ck { background:#fff; flex-direction:column; align-items:flex-start; justify-content:center; gap:7%; padding:0 12%; font-size:clamp(9px,2.6vw,14px); color:#0b1b38; }
+.ck div { display:flex; align-items:center; gap:7px; opacity:0; animation:ckin 6s var(--d) infinite; }
+.ck i { width:1.15em; height:1.15em; border-radius:4px; background:#ffc21a; display:inline-block; position:relative; animation:ckfill 6s var(--d) infinite; }
+.ck i::after { content:""; position:absolute; left:28%; top:8%; width:30%; height:56%; border:solid #0b1b38; border-width:0 2.5px 2.5px 0; transform:rotate(40deg); }
+@keyframes ckin { 0%,4%{opacity:0;transform:translateX(-8px)} 12%,88%{opacity:1;transform:none} 96%,100%{opacity:0} }
+@keyframes ckfill { 0%,14%{transform:scale(.6)} 22%{transform:scale(1.15)} 30%,100%{transform:scale(1)} }
+.ck div:nth-child(1){--d:0s} .ck div:nth-child(2){--d:.5s} .ck div:nth-child(3){--d:1s}
+.gbar { background:linear-gradient(135deg,#4a7bff,#2de0d4); align-items:flex-end; gap:6%; padding:0 12% 9%; }
+.gbar span { width:12%; border-radius:6px; background:linear-gradient(180deg,rgba(255,255,255,.75),rgba(255,255,255,.35)); border:1px solid rgba(255,255,255,.7); animation:barg 3.6s ease-in-out infinite alternate; }
+.gbar span:nth-child(1){height:28%;animation-delay:0s} .gbar span:nth-child(2){height:48%;animation-delay:.25s} .gbar span:nth-child(3){height:38%;animation-delay:.5s} .gbar span:nth-child(4){height:68%;animation-delay:.75s} .gbar span:nth-child(5){height:86%;animation-delay:1s}
+@keyframes barg { 0%{transform:scaleY(.35)} 100%{transform:scaleY(1)} }
+.gbar span { transform-origin:bottom; }
+.orb { background:radial-gradient(circle at 50% 50%,#22386a,#101c3e); }
+.orb .ring { position:absolute; left:14%; right:14%; top:30%; bottom:30%; border:1.5px dashed #ffc21a; border-radius:50%; opacity:.8; }
+.orb .ox { position:absolute; inset:0; animation:orx 3s ease-in-out infinite alternate; }
+.orb .oy { position:absolute; inset:0; animation:ory 3s ease-in-out -.75s infinite alternate; }
+.orb .sun { position:absolute; left:50%; top:50%; width:11px; height:11px; margin:-5.5px; border-radius:50%; background:#ffc21a; box-shadow:0 0 10px #ffc21a; }
+.orb .box { position:absolute; left:50%; top:50%; width:14%; height:42%; margin:-21% 0 0 -7%; border-radius:50% 50% 50% 50%/65% 65% 35% 35%; background:linear-gradient(160deg,#d9c8ff,#8f6fe0); animation:orsp 2.4s linear infinite; }
+@keyframes orx { from{transform:translateX(-38%)} to{transform:translateX(38%)} }
+@keyframes ory { from{transform:translateY(-22%)} to{transform:translateY(22%)} }
+@keyframes orsp { 0%{transform:scaleX(1)} 50%{transform:scaleX(.12)} 100%{transform:scaleX(1)} }
+.tlx { background:#fff; color:#0b1b38; flex-direction:column; justify-content:center; gap:10px; }
+.tlx .row { position:relative; width:76%; height:6px; display:flex; justify-content:space-between; align-items:center; }
+.tlx .row u { position:absolute; left:6%; right:6%; top:1px; height:4px; background:#ffc21a; transform-origin:left; animation:tlline 5s ease-in-out infinite; border-radius:2px; }
+.tlx .row b { position:relative; width:13px; height:13px; border-radius:50%; background:#0b1b38; animation:tldot 5s infinite; }
+.tlx .row b:nth-of-type(2){animation-delay:.9s} .tlx .row b:nth-of-type(3){animation-delay:1.8s} .tlx .row b:nth-of-type(4){animation-delay:2.7s}
+.tlx .lab { width:76%; display:flex; justify-content:space-between; font-size:clamp(8px,2.2vw,11px); font-weight:600; }
+@keyframes tlline { 0%{transform:scaleX(0)} 55%,92%{transform:scaleX(1)} 100%{transform:scaleX(0)} }
+@keyframes tldot { 0%,8%{transform:scale(.4);opacity:.4} 16%{transform:scale(1.3);opacity:1} 24%,92%{transform:scale(1);opacity:1} 100%{opacity:.4;transform:scale(.4)} }
+.gw { background:linear-gradient(135deg,#ff8a3d,#8a3df0); color:#fff; }
+.gw .c { position:absolute; border-radius:10px; background:rgba(255,255,255,.22); border:1px solid rgba(255,255,255,.55); backdrop-filter:blur(3px); padding:6px 9px; font-size:clamp(8px,2.2vw,11px); line-height:1.2; text-align:left; }
+.gw .c b { display:block; font-size:clamp(13px,3.8vw,20px); }
+.gw .c1 { left:9%; top:16%; animation:gwf 3.4s ease-in-out infinite alternate; }
+.gw .c2 { right:9%; bottom:14%; animation:gwf 3.4s ease-in-out -1.7s infinite alternate; }
+@keyframes gwf { from{transform:translateY(-6px)} to{transform:translateY(6px)} }
+/* styles */
+.s-neon { background:#12061c; color:#fff; font-size:clamp(16px,5vw,26px); letter-spacing:.04em; text-shadow:0 0 6px #ff4fd8,0 0 16px #ff4fd8,0 0 30px #ff2bc2; animation:neon 2.6s infinite; }
+@keyframes neon { 0%,18%,22%,62%,64%,100%{opacity:1} 20%,63%{opacity:.35} 40%{opacity:.85} }
+.s-holo { background:#10102a; font-size:clamp(16px,5vw,26px); }
+.s-holo span { background:linear-gradient(90deg,#ff5fa2,#ffd45f,#5fffb0,#5fb9ff,#b45fff,#ff5fa2); background-size:250% 100%; -webkit-background-clip:text; background-clip:text; color:transparent; animation:holo 3s linear infinite; }
+@keyframes holo { to{background-position:250% 0} }
+.s-vhs { background:#111; color:#fff; font-size:clamp(16px,5vw,26px); }
+.s-vhs span { animation:vhs 1.6s steps(1) infinite; text-shadow:2px 0 #ff2d55,-2px 0 #19e6ff; }
+.s-vhs::after { content:""; position:absolute; inset:0; background:repeating-linear-gradient(0deg,rgba(0,0,0,.35) 0 2px,transparent 2px 4px); z-index:2; }
+@keyframes vhs { 0%{transform:translate(0,0)} 8%{transform:translate(-3px,1px) skewX(6deg)} 16%{transform:translate(2px,-1px)} 40%{transform:translate(0,0)} 44%{transform:translate(4px,0) skewX(-8deg)} 48%{transform:translate(0,0)} 100%{transform:translate(0,0)} }
+.s-comic { background:#4cc3ff radial-gradient(rgba(255,255,255,.55) 22%,transparent 24%) 0 0/9px 9px; font-size:clamp(15px,4.6vw,24px); }
+.s-comic span { color:#ffd21a; -webkit-text-stroke:2px #0b1b38; paint-order:stroke fill; animation:comic 1.4s ease-in-out infinite; }
+@keyframes comic { 0%,100%{transform:rotate(-8deg) scale(1)} 50%{transform:rotate(-3deg) scale(1.2)} }
+.s-kin { background:#fff; color:#0b1b38; font-size:clamp(16px,5vw,26px); }
+.s-kin span { display:inline-block; animation:kin 2.4s cubic-bezier(.7,0,.2,1) infinite; }
+@keyframes kin { 0%{transform:translateY(120%) scaleY(1.6);opacity:0} 25%,70%{transform:none;opacity:1} 100%{transform:translateY(-120%) scaleY(1.6);opacity:0} }
+.s-flap { background:#161616; gap:4%; font-size:clamp(14px,4.4vw,24px); color:#ffc21a; }
+.s-flap span { width:21%; aspect-ratio:3/4; max-height:70%; background:#2a2a2a; border-radius:5px; display:flex; align-items:center; justify-content:center; position:relative; animation:flap 3s infinite; }
+.s-flap span::after { content:""; position:absolute; left:0; right:0; top:50%; height:1px; background:#000; }
+.s-flap span:nth-child(2){animation-delay:.2s} .s-flap span:nth-child(3){animation-delay:.4s}
+@keyframes flap { 0%,60%{transform:rotateX(0)} 70%{transform:rotateX(90deg)} 80%,100%{transform:rotateX(0)} }
+.s-pix { background:#1a2850; color:#ffe14a; font-size:clamp(14px,4.4vw,22px); letter-spacing:.12em; text-shadow:2px 2px 0 #e03a3a,4px 4px 0 #0b1226; font-family:"Courier New",monospace; }
+.s-pix span { animation:pix 1.2s steps(2) infinite; }
+@keyframes pix { 0%{transform:translateY(0)} 50%{transform:translateY(-4px)} 100%{transform:translateY(0)} }
+.s-half { background:#ffd21a radial-gradient(#e03a3a 28%,transparent 30%) 0 0/10px 10px; animation:half 3s linear infinite; }
+.s-half span { background:#fff; color:#0b1b38; padding:5px 12px; font-size:clamp(14px,4.4vw,22px); }
+@keyframes half { to{background-position:20px 20px} }
+.s-bp { background:#1b4fb3; background-image:linear-gradient(rgba(255,255,255,.18) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.18) 1px,transparent 1px); background-size:12px 12px; }
+.s-bp svg { width:62%; height:72%; fill:none; stroke:#fff; stroke-width:2.2; stroke-linejoin:round; stroke-dasharray:240; stroke-dashoffset:240; animation:bp 4s ease-in-out infinite; }
+@keyframes bp { 0%{stroke-dashoffset:240} 55%,85%{stroke-dashoffset:0} 100%{stroke-dashoffset:240} }
+.s-neo { background:#fff6dc; font-size:clamp(13px,4vw,20px); }
+.s-neo span { background:#ff8fe0; color:#0b1b38; border:3px solid #0b1b38; padding:5px 10px; box-shadow:5px 5px 0 #0b1b38; animation:neo 1.8s ease-in-out infinite; }
+@keyframes neo { 0%,60%,100%{transform:none;box-shadow:5px 5px 0 #0b1b38} 70%,85%{transform:translate(4px,4px);box-shadow:1px 1px 0 #0b1b38} }
+@media (prefers-reduced-motion:reduce){ .fx *, .fx { animation:none !important; } .ck div{opacity:1} .tlx .row u{transform:none} .s-bp svg{stroke-dashoffset:0} .s-kin span{opacity:1} }
+.paused .fx *, .paused .fx { animation-play-state:paused !important; }
+/* โมชั่นกราฟิก */
+@property --n { syntax:"<integer>"; inherits:false; initial-value:0; }
+.m-lt { background:linear-gradient(135deg,#1c2b4a,#3b5b8f); align-items:flex-end; justify-content:flex-start; padding:0 0 12%; }
+.m-lt .bar { display:flex; flex-direction:column; background:#ffc21a; color:#0b1b38; padding:5px 12px 5px 10px; font-size:clamp(9px,2.6vw,13px); line-height:1.25; border-radius:0 8px 8px 0; transform:translateX(-110%); animation:mlt 4.4s cubic-bezier(.2,.8,.2,1) infinite; text-align:left; }
+.m-lt .bar b { font-size:clamp(11px,3.2vw,16px); }
+@keyframes mlt { 0%{transform:translateX(-110%)} 16%,76%{transform:none} 92%,100%{transform:translateX(-110%)} }
+.m-cnt { background:linear-gradient(135deg,#0b1b38,#22386a); color:#ffc21a; font-size:clamp(20px,7vw,38px); }
+.m-cnt span { --n:0; counter-reset:n var(--n); animation:mcn 3.6s ease-out infinite; }
+.m-cnt span::after { content:counter(n) "+"; }
+@keyframes mcn { 0%{--n:0} 60%,100%{--n:1240} }
+.m-pop { background:#ffe9a8; }
+.m-pop span { background:#e03a3a; color:#fff; padding:6px 14px; border-radius:999px; font-size:clamp(13px,4vw,22px); transform:rotate(-8deg) scale(0); animation:mpop 2.6s cubic-bezier(.3,1.6,.5,1) infinite; }
+@keyframes mpop { 0%{transform:rotate(-8deg) scale(0)} 18%,80%{transform:rotate(-8deg) scale(1)} 92%,100%{transform:rotate(-8deg) scale(0)} }
+.m-wipe { background:#0b1b38; color:#fff; font-size:clamp(14px,4.4vw,24px); }
+.m-wipe::before { content:""; position:absolute; inset:0; background:#ffc21a; transform:translateX(-101%); animation:mwp 3.4s cubic-bezier(.7,0,.3,1) infinite; z-index:1; }
+.m-wipe span { position:relative; z-index:2; mix-blend-mode:difference; }
+@keyframes mwp { 0%,10%{transform:translateX(-101%)} 40%,55%{transform:none} 85%,100%{transform:translateX(101%)} }
+.m-prog { flex-direction:column; gap:10px; background:#f4f6fb; color:#0b1b38; padding:0 12%; font-size:clamp(10px,3vw,14px); }
+.m-prog .seg { display:flex; gap:5px; width:100%; }
+.m-prog .seg i { flex:1; height:9px; border-radius:5px; background:rgba(11,27,56,.15); position:relative; overflow:hidden; }
+.m-prog .seg i::after { content:""; position:absolute; inset:0; background:#ffc21a; transform:scaleX(0); transform-origin:left; animation:mpr 6s infinite; }
+.m-prog .seg i:nth-child(2)::after { animation-delay:.9s } .m-prog .seg i:nth-child(3)::after { animation-delay:1.8s } .m-prog .seg i:nth-child(4)::after { animation-delay:2.7s }
+@keyframes mpr { 0%{transform:scaleX(0)} 12%,90%{transform:none} 100%{transform:scaleX(0)} }
+.m-kar { background:#101820; color:#fff; font-size:clamp(12px,3.6vw,19px); gap:.35em; flex-wrap:wrap; padding:0 8%; }
+.m-kar span { opacity:.45; animation:mkar 4s infinite; display:inline-block; }
+.m-kar span:nth-child(2){animation-delay:.6s} .m-kar span:nth-child(3){animation-delay:1.2s} .m-kar span:nth-child(4){animation-delay:1.8s} .m-kar span:nth-child(5){animation-delay:2.4s}
+@keyframes mkar { 0%{opacity:.45;color:#fff;transform:none} 6%,16%{opacity:1;color:#ffc21a;transform:scale(1.12)} 26%,100%{opacity:.45;color:#fff;transform:none} }
+.m-punch { background:#111; color:#fff; font-size:clamp(18px,6vw,32px); }
+.m-punch span { animation:mpn 2.4s cubic-bezier(.2,1.4,.4,1) infinite; }
+@keyframes mpn { 0%{transform:scale(3);opacity:0} 12%{transform:scale(1);opacity:1} 14%,16%{transform:translate(3px,-2px)} 18%{transform:translate(-3px,2px)} 20%,80%{transform:none;opacity:1} 92%,100%{opacity:0;transform:scale(.9)} }
+.m-cta { background:#eef2fa; color:#0b1b38; }
+.m-cta span { position:relative; background:#0b1b38; color:#fff; padding:8px 18px; border-radius:999px; font-size:clamp(12px,3.6vw,17px); }
+.m-cta span::after { content:""; position:absolute; inset:0; border-radius:inherit; border:2px solid #0b1b38; animation:mcta 1.8s ease-out infinite; }
+@keyframes mcta { 0%{transform:scale(1);opacity:.8} 100%{transform:scale(1.55,1.9);opacity:0} }
+@media (prefers-reduced-motion:reduce){ .m-cnt span{--n:1240} .m-prog .seg i::after{transform:none} .m-lt .bar{transform:none} .m-pop span{transform:rotate(-8deg)} .m-kar span{opacity:1} .m-cta span::after{opacity:0} }
+
+</style>
+</head>
+<body>
+<header>
+  <h1>เลือกเอฟเฟกต์ สไตล์ และสี</h1>
+  <p>แตะเพื่อเลือก แล้วกด "คัดลอกคำสั่ง" นำไปวางในแชทให้ AI ทำตาม · ตัวอย่างเป็นภาพวาดจำลองด้วยโค้ด งานจริงทำได้ละเอียดกว่านี้</p>
+  <div class="row" style="margin-top:8px"><button class="btn2 ghost" id="pause" type="button" aria-pressed="false">หยุดการเคลื่อนไหว</button></div>
+</header>
+<main>
+  <h2>1. สไตล์ Motion <span class="hint" style="font-weight:400">เลือกได้ 1 แบบ คุมอารมณ์ทั้งคลิป</span></h2>
+  <div class="grid st" id="styles"></div>
+
+  <h2>2. โมชั่นกราฟิก <span class="hint" style="font-weight:400">แอนิเมชันสำเร็จรูป เลือกได้หลายอัน</span></h2>
+  <div class="grid ef" id="motions"></div>
+
+  <h2>3. เอฟเฟกต์พร้อมใช้ <span class="hint" style="font-weight:400">เลือกได้หลายอัน</span></h2>
+  <div class="grid ef" id="effects"></div>
+
+  <h2>4. สี <span class="hint" style="font-weight:400">เลือกชุดสี หรือใส่สีแบรนด์ของคุณเอง</span></h2>
+  <div class="pal" id="palettes"></div>
+  <div class="custom">
+    <b style="font-size:13.5px">สีแบรนด์ของฉัน</b>
+    <div style="margin-top:8px">
+      <label>พื้นหลัง <input type="color" id="c-bg" value="#ffffff"></label>
+      <label>ตัวหนังสือ <input type="color" id="c-text" value="#111111"></label>
+      <label>สีหลัก <input type="color" id="c-primary" value="#1457b8"></label>
+      <label>สีเน้น <input type="color" id="c-accent" value="#e08a00"></label>
+    </div>
+    <button class="btn2 ghost" id="use-custom" type="button" style="margin-top:10px" aria-pressed="false">ใช้สีแบรนด์ของฉัน</button>
+    <input type="text" id="note" placeholder="หมายเหตุเพิ่มเติมถึง AI (ไม่บังคับ) เช่น ความรู้สึกที่อยากได้ ห้ามใช้สีอะไร">
+  </div>
+  <div class="preview" id="preview" aria-live="polite"></div>
+  <p class="note">ชุดสีเป็นตัวอย่างให้เลือกเริ่มต้น ผ่านการตรวจความต่างของสีตัวหนังสือกับพื้นหลังแล้ว แต่ควรดูผลบนงานจริงก่อนใช้ ถ้าลูกค้ามีสีแบรนด์อยู่แล้ว ให้ใช้สีของลูกค้า</p>
+</main>
+<footer style="max-width:1100px;margin:24px auto 130px;padding:0 14px;font-size:12px;color:#64748b">Sharpener Social Cut · Sharpener Creative Hub</footer>
+<div class="dock"><div class="in">
+  <p class="sum" id="sum">ยังไม่ได้เลือก</p>
+  <div class="row">
+    <button class="btn2" id="copy" type="button">คัดลอกคำสั่ง</button>
+    <button class="btn2 ghost" id="clear" type="button">ล้างที่เลือก</button>
+    <span class="msg" id="msg" role="status"></span>
+  </div>
+  <details><summary>ดูข้อความที่จะคัดลอก (คัดลอกเองได้ถ้าปุ่มไม่ทำงาน)</summary><textarea id="out" readonly></textarea></details>
+</div></div>
+<script>
+"use strict";
+var DATA = {"effects": [{"id": "spotlight", "en": "spotlight", "th": "สปอตไลต์", "cls": "sp", "inner": "<span>จุดขายอยู่ตรงนี้<\/span>", "ai": "ข้อความไล่แสงสว่างผ่านตัวอักษรจากขวาไปซ้ายวนซ้ำ (background-clip:text, ไล่ตำแหน่งแสงราว 3 วินาที) ใช้เน้นจุดขายหรือราคา"}, {"id": "checklist", "en": "checklist", "th": "เช็กลิสต์", "cls": "ck", "inner": "<div><i><\/i>ถ่ายคลิป<\/div><div><i><\/i>สั่ง Ai ตัด<\/div><div><i><\/i>โพสต์<\/div>", "ai": "รายการขั้นตอนเลื่อนเข้าทีละบรรทัด ติ๊กถูกเด้งเล็กน้อย เหมาะกับสรุปขั้นตอนหรือข้อดีสั้นๆ 3–5 ข้อ"}, {"id": "liquid-glass-graph", "en": "liquid-glass-graph", "th": "กราฟกระจกเหลว", "cls": "gbar", "inner": "<span><\/span><span><\/span><span><\/span><span><\/span><span><\/span>", "ai": "แท่งกราฟโปร่งแบบกระจกบนพื้นไล่สี ค่อยๆ ยืดขึ้นสลับกัน ใช้โชว์ตัวเลขเติบโต/เปรียบเทียบ ต้องใช้ข้อมูลจริงเท่านั้น"}, {"id": "orbit", "en": "orbit", "th": "หมุนโชว์สินค้า", "cls": "orb", "inner": "<div class=\"ring\"><\/div><div class=\"ox\"><div class=\"oy\"><div class=\"sun\"><\/div><\/div><\/div><div class=\"box\"><\/div>", "ai": "วัตถุหมุนรอบแกนพร้อมจุดแสงวนรอบ ใช้โชว์สินค้าหรือโลโก้แบบ 360 องศาจำลอง"}, {"id": "timeline", "en": "timeline", "th": "ไทม์ไลน์", "cls": "tlx", "inner": "<div class=\"row\"><u><\/u><b><\/b><b><\/b><b><\/b><b><\/b><\/div><div class=\"lab\"><span>ม.ค.<\/span><span>เม.ย.<\/span><span>ส.ค.<\/span><span>ธ.ค.<\/span><\/div>", "ai": "เส้นเวลาเดินจากซ้ายไปขวา จุดเหตุการณ์เด้งขึ้นทีละจุด ใช้เล่าเรื่องตามลำดับเวลา"}, {"id": "glass-widgets", "en": "glass-widgets", "th": "วิดเจ็ตกระจก", "cls": "gw", "inner": "<div class=\"c c1\">ยอดวิว<b>12.4K<\/b><\/div><div class=\"c c2\">ทักแชท<b>+38<\/b><\/div>", "ai": "การ์ดกระจกฝ้าลอยขึ้นลงเบาๆ บนพื้นไล่สี ใช้โชว์ตัวเลขสำคัญ 1–2 ค่า ต้องใช้ตัวเลขจริง ตัวอย่างในภาพเป็นตัวเลขสมมุติ"}], "motions": [{"id": "lower-third", "en": "Lower third", "th": "แถบชื่อมุมล่าง", "cls": "m-lt", "inner": "<div class=\"bar\"><b>ชื่อ นามสกุล<\/b>ตำแหน่ง / ที่มา<\/div>", "ai": "แถบชื่อเลื่อนเข้าจากซ้ายล่าง ค้างสักครู่แล้วเลื่อนออก ใช้แนะนำผู้พูดครั้งแรก"}, {"id": "counter-up", "en": "Counter up", "th": "ตัวเลขวิ่งขึ้น", "cls": "m-cnt", "inner": "<span><\/span>", "ai": "ตัวเลขนับขึ้นจาก 0 ไปค่าจริงแล้วหยุด ใช้กับตัวเลขที่ยืนยันได้เท่านั้น ตัวอย่างในภาพเป็นเลขสมมุติ"}, {"id": "pop-sticker", "en": "Pop sticker", "th": "สติกเกอร์เด้ง", "cls": "m-pop", "inner": "<span>ใหม่!<\/span>", "ai": "ป้ายสั้นๆ เด้งขยายเข้ามาและหายไป ใช้เน้นคำเดียว เช่น ใหม่ ลดราคา ฟรี (ต้องจริง)"}, {"id": "wipe", "en": "Wipe transition", "th": "ปัดเปลี่ยนฉาก", "cls": "m-wipe", "inner": "<span>ฉากถัดไป<\/span>", "ai": "แผ่นสีปัดผ่านหน้าจอเพื่อเปลี่ยนฉากหรือหัวข้อ ใช้คั่นช่วงเนื้อหา"}, {"id": "progress-steps", "en": "Progress steps", "th": "แถบขั้นตอน", "cls": "m-prog", "inner": "<div class=\"lbl\">ทำทีละขั้น<\/div><div class=\"seg\"><i><\/i><i><\/i><i><\/i><i><\/i><\/div>", "ai": "แถบแบ่งช่องเติมเต็มทีละช่อง บอกว่าอยู่ขั้นที่เท่าไรของทั้งหมด เหมาะกับคลิปสอนเป็นขั้นตอน"}, {"id": "word-highlight", "en": "Word highlight", "th": "ซับไฮไลต์ทีละคำ", "cls": "m-kar", "inner": "<span>ตัด<\/span><span>คลิป<\/span><span>ได้<\/span><span>ในไม่กี่<\/span><span>นาที<\/span>", "ai": "คำในซับสว่างขึ้นทีละคำตามจังหวะเสียงพูด ต้องตัดคำภาษาไทยให้ถูกและซิงก์กับเสียงจริง"}, {"id": "punch-in", "en": "Punch-in", "th": "ซูมกระแทก", "cls": "m-punch", "inner": "<span>หยุด!<\/span>", "ai": "ข้อความพุ่งเข้ามาจากขนาดใหญ่ กระแทกเล็กน้อยแล้วนิ่ง ใช้กับประโยคเปิดฮุก 1 คำ"}, {"id": "cta-pulse", "en": "CTA pulse", "th": "ปุ่มเต้นเรียกกด", "cls": "m-cta", "inner": "<span>สมัครเลย<\/span>", "ai": "ปุ่มมีวงคลื่นแผ่ออกเป็นจังหวะ ใช้ท้ายคลิปเพื่อเรียกให้ทำสิ่งเดียว"}], "styles": [{"id": "neon", "en": "Neon glow", "th": "นีออน", "cls": "s-neon", "inner": "OPEN", "ai": "ตัวอักษรเรืองแสงชมพูบนพื้นมืด กระพริบเหมือนป้ายไฟ ระวังอ่านยากถ้าข้อความยาว"}, {"id": "holographic", "en": "Holographic", "th": "โฮโลแกรม", "cls": "s-holo", "inner": "<span>HOLO<\/span>", "ai": "ตัวอักษรไล่สีรุ้งเลื่อนวนบนพื้นเข้ม ให้ความรู้สึกล้ำสมัย"}, {"id": "vhs", "en": "VHS", "th": "เทปเก่า", "cls": "s-vhs", "inner": "<span>REC<\/span>", "ai": "ตัวอักษรสั่นกระตุกพร้อมขอบสีแดง/ฟ้าเหลื่อมและเส้นสแกน ให้อารมณ์ย้อนยุค"}, {"id": "comic", "en": "Comic", "th": "การ์ตูนช่อง", "cls": "s-comic", "inner": "<span>ว้าว!<\/span>", "ai": "ตัวหนังสือสีเหลืองขอบเข้มเด้งบนพื้นจุดฮาล์ฟโทน เหมาะกับคลิปสนุก เน้นอารมณ์"}, {"id": "kinetic", "en": "Kinetic type", "th": "ตัวหนังสือขยับ", "cls": "s-kin", "inner": "<span>เล่า<\/span>", "ai": "คำเลื่อนเข้าออกพร้อมยืดตัวอักษรตามจังหวะเสียงพูด เหมาะกับคลิปคนพูดและแคปชันทีละคำ"}, {"id": "split-flap", "en": "Split-flap", "th": "ป้ายพลิก", "cls": "s-flap", "inner": "<span>5<\/span><span>0<\/span><span>%<\/span>", "ai": "ตัวเลข/ตัวอักษรพลิกเหมือนป้ายสถานีรถไฟ ใช้ประกาศตัวเลขหรือโปรโมชัน"}, {"id": "pixel", "en": "Pixel art", "th": "พิกเซล", "cls": "s-pix", "inner": "<span>PLAY<\/span>", "ai": "ตัวอักษรบล็อกแบบเกมเก่าพร้อมเงาแข็ง เด้งเป็นจังหวะขั้นบันได"}, {"id": "halftone", "en": "Halftone", "th": "จุดพิมพ์", "cls": "s-half", "inner": "<span>PRINT<\/span>", "ai": "พื้นลายจุดเหมือนงานพิมพ์ เลื่อนช้าๆ ป้ายข้อความสีขาวทับ ให้อารมณ์โปสเตอร์ป๊อปอาร์ต"}, {"id": "blueprint", "en": "Blueprint", "th": "แบบแปลน", "cls": "s-bp", "inner": "<svg viewBox=\"0 0 100 60\"><path d=\"M10 54V24L50 6l40 18v30zM38 54V36h24v18\"/><\/svg>", "ai": "พื้นน้ำเงินลายตาราง เส้นขาววาดขึ้นทีละเส้นเหมือนเขียนแบบ เหมาะกับอธิบายโครงสร้างหรือขั้นตอน"}, {"id": "neobrutalism", "en": "Neobrutalism", "th": "นีโอบรูทัล", "cls": "s-neo", "inner": "<span>กดเลย!<\/span>", "ai": "กล่องสีสดขอบหนาเงาแข็ง กดยุบลงเหมือนปุ่ม สีฉูดฉาดตั้งใจ เหมาะกับแบรนด์วัยรุ่นหรือปุ่ม CTA"}], "palettes": [{"id": "navy-mustard", "th": "กรมท่า + มัสตาร์ด", "bg": "#0b1b38", "text": "#ffffff", "primary": "#ffc21a", "accent": "#4a7bff", "soft": "#22386a"}, {"id": "clean-orange", "th": "ขาวสะอาด + ส้ม", "bg": "#ffffff", "text": "#1a1a1a", "primary": "#d9480f", "accent": "#1a1a1a", "soft": "#fff1e6"}, {"id": "fresh-mint", "th": "มิ้นต์สดชื่น", "bg": "#effaf5", "text": "#0f2e25", "primary": "#0b7a5e", "accent": "#e08a00", "soft": "#cdeee2"}, {"id": "pastel-pink", "th": "ชมพูพาสเทล", "bg": "#fff0f5", "text": "#3a1230", "primary": "#c2255c", "accent": "#7a4cff", "soft": "#ffd6e6"}, {"id": "black-gold", "th": "ดำ + ทอง หรูหรา", "bg": "#0e0e0e", "text": "#f5efe0", "primary": "#d4af37", "accent": "#b08d2a", "soft": "#2a2a2a"}, {"id": "cyber-neon", "th": "นีออนไซเบอร์", "bg": "#12061c", "text": "#ffffff", "primary": "#ff4fd8", "accent": "#19e6ff", "soft": "#2a0f3d"}, {"id": "sea-blue", "th": "ฟ้าทะเล", "bg": "#eaf4ff", "text": "#0b2a4a", "primary": "#1457b8", "accent": "#00a3a8", "soft": "#cfe5ff"}, {"id": "earth-green", "th": "ธรรมชาติ โทนดิน", "bg": "#f6f1e7", "text": "#2b2418", "primary": "#4a6b2a", "accent": "#b4631f", "soft": "#e5dcc7"}, {"id": "power-red", "th": "แดงพลัง", "bg": "#ffffff", "text": "#111111", "primary": "#c81e33", "accent": "#111111", "soft": "#fde4e7"}, {"id": "millennial-purple", "th": "ม่วงมิลเลนเนียล", "bg": "#f4f0ff", "text": "#22174a", "primary": "#5b2fd6", "accent": "#e66a00", "soft": "#ddd3ff"}, {"id": "calm-bank-green", "th": "เขียวน่าเชื่อถือ", "bg": "#f2f7f4", "text": "#10281c", "primary": "#0b6b3a", "accent": "#a8820f", "soft": "#d5e7dc"}, {"id": "mono", "th": "ขาวดำ มินิมอล", "bg": "#ffffff", "text": "#000000", "primary": "#000000", "accent": "#666666", "soft": "#eeeeee"}]};
+var state = { style: null, motions: [], effects: [], palette: null, custom: false };
+var $ = function (id) { return document.getElementById(id); };
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function find(list,id){for(var i=0;i<list.length;i++){if(list[i].id===id)return list[i];}return null;}
+
+function tileCard(item, kind) {
+  var b = document.createElement("button");
+  b.type = "button"; b.className = "pick fx"; b.setAttribute("aria-pressed", "false");
+  b.dataset.id = item.id; b.dataset.kind = kind;
+  b.setAttribute("aria-label", item.en + " " + item.th);
+  b.innerHTML = '<span class="tick" aria-hidden="true">✓</span><div class="tile ' + item.cls + '" aria-hidden="true">' + item.inner +
+    '</div><div class="cap"><b>' + esc(item.en) + '</b>' + esc(item.th) + '</div>';
+  b.addEventListener("click", function () { toggle(kind, item.id); });
+  return b;
+}
+function palCard(p) {
+  var b = document.createElement("button");
+  b.type = "button"; b.className = "pick"; b.setAttribute("aria-pressed", "false");
+  b.dataset.id = p.id; b.dataset.kind = "palette"; b.setAttribute("aria-label", "ชุดสี " + p.th);
+  b.innerHTML = '<div class="swatches" aria-hidden="true"><i style="background:' + p.bg + '"></i><i style="background:' + p.soft + '"></i><i style="background:' + p.primary + '"></i><i style="background:' + p.accent + '"></i><i style="background:' + p.text + '"></i></div>' +
+    '<div class="cap"><span><b>' + esc(p.th) + '</b></span><span class="tick" style="position:static;float:none;margin:0" aria-hidden="true">✓</span></div>';
+  b.addEventListener("click", function () { toggle("palette", p.id); });
+  return b;
+}
+function toggle(kind, id) {
+  if (kind === "style") state.style = (state.style === id) ? null : id;
+  else if (kind === "motion") { var j = state.motions.indexOf(id); if (j >= 0) state.motions.splice(j, 1); else state.motions.push(id); }
+  else if (kind === "effect") { var i = state.effects.indexOf(id); if (i >= 0) state.effects.splice(i, 1); else state.effects.push(id); }
+  else if (kind === "palette") { state.custom = false; state.palette = (state.palette === id) ? null : id; }
+  render();
+}
+function customPalette() {
+  return { id: "custom", th: "สีแบรนด์ของฉัน", bg: $("c-bg").value, text: $("c-text").value, primary: $("c-primary").value, accent: $("c-accent").value, soft: $("c-bg").value };
+}
+function currentPalette() {
+  if (state.custom) return customPalette();
+  return state.palette ? find(DATA.palettes, state.palette) : null;
+}
+function lum(h){var c=[1,3,5].map(function(i){var v=parseInt(h.substr(i,2),16)/255;return v<=0.03928?v/12.92:Math.pow((v+0.055)/1.055,2.4);});return 0.2126*c[0]+0.7152*c[1]+0.0722*c[2];}
+function contrast(a,b){var x=lum(a),y=lum(b);return (Math.max(x,y)+0.05)/(Math.min(x,y)+0.05);}
+
+function buildText() {
+  var L = ["Sharpener Gallery — ตัวเลือกที่ฉันเลือก"];
+  var st = state.style && find(DATA.styles, state.style);
+  L.push("สไตล์: " + (st ? st.id + " (" + st.en + " / " + st.th + ")" : "ยังไม่เลือก ให้เสนอ 2–3 แบบที่เข้ากับงาน"));
+  var mo = state.motions.map(function (id) { var m = find(DATA.motions, id); return m.id + " (" + m.th + ")"; });
+  L.push("โมชั่นกราฟิก: " + (mo.length ? mo.join(", ") : "ไม่ระบุ"));
+  var ef = state.effects.map(function (id) { var e = find(DATA.effects, id); return e.id + " (" + e.th + ")"; });
+  L.push("เอฟเฟกต์: " + (ef.length ? ef.join(", ") : "ไม่ระบุ"));
+  var p = currentPalette();
+  if (p) {
+    L.push("สี: " + p.th + (p.id !== "custom" ? " (id: " + p.id + ")" : "") + " — พื้นหลัง " + p.bg + " · ตัวหนังสือ " + p.text + " · สีหลัก " + p.primary + " · สีเน้น " + p.accent + (p.id !== "custom" ? " · สีอ่อน " + p.soft : ""));
+    var cr = contrast(p.text, p.bg);
+    if (cr < 4.5) L.push("คำเตือนสี: ตัวหนังสือกับพื้นหลังต่างกันแค่ " + cr.toFixed(1) + ":1 (ควรอย่างน้อย 4.5:1) ให้ปรับก่อนใช้");
+  } else L.push("สี: ยังไม่เลือก ให้ถามหรือใช้สีจาก Brand Brief");
+  var n = $("note").value.trim();
+  if (n) L.push("หมายเหตุ: " + n);
+  return L.join("\n");
+}
+function render() {
+  var pressed = {};
+  state.effects.forEach(function (id) { pressed["effect:" + id] = true; });
+  state.motions.forEach(function (id) { pressed["motion:" + id] = true; });
+  if (state.style) pressed["style:" + state.style] = true;
+  if (state.palette && !state.custom) pressed["palette:" + state.palette] = true;
+  document.querySelectorAll(".pick").forEach(function (b) {
+    b.setAttribute("aria-pressed", pressed[b.dataset.kind + ":" + b.dataset.id] ? "true" : "false");
+  });
+  $("use-custom").setAttribute("aria-pressed", state.custom ? "true" : "false");
+  $("use-custom").textContent = state.custom ? "กำลังใช้สีแบรนด์ของฉัน ✓" : "ใช้สีแบรนด์ของฉัน";
+  var st = state.style && find(DATA.styles, state.style), p = currentPalette();
+  var parts = [];
+  parts.push("สไตล์: <b>" + (st ? esc(st.th) : "-") + "</b>");
+  parts.push("โมชั่น: <b>" + (state.motions.length ? state.motions.length + " อัน" : "-") + "</b>");
+  parts.push("เอฟเฟกต์: <b>" + (state.effects.length ? state.effects.length + " อัน" : "-") + "</b>");
+  parts.push("สี: <b>" + (p ? esc(p.th) : "-") + "</b>");
+  $("sum").innerHTML = parts.join(" · ");
+  $("out").value = buildText();
+  var pv = $("preview");
+  if (p) {
+    pv.className = "preview on"; pv.style.background = p.bg; pv.style.color = p.text;
+    pv.innerHTML = "<h3>ตัวอย่างหัวข้อบนสีที่เลือก</h3><p>ข้อความเนื้อหาตัวอย่างบนพื้นหลังนี้ อ่านชัดหรือไม่</p>" +
+      '<span class="btn" style="background:' + p.primary + ";color:" + (contrast("#ffffff", p.primary) >= contrast("#000000", p.primary) ? "#ffffff" : "#000000") + '">ปุ่มสีหลัก</span> ' +
+      '<span class="btn" style="border:2px solid ' + p.accent + ";color:" + p.text + '">สีเน้น</span>' +
+      '<div class="bar" style="background:' + p.accent + '"></div>';
+  } else { pv.className = "preview"; pv.innerHTML = ""; }
+}
+function copyText() {
+  var t = buildText(), done = function (ok) {
+    $("msg").textContent = ok ? "คัดลอกแล้ว นำไปวางในแชทได้เลย" : "คัดลอกอัตโนมัติไม่ได้ เปิด 'ดูข้อความที่จะคัดลอก' แล้วคัดลอกเอง";
+    if (!ok) document.querySelector("details").open = true;
+  };
+  var fallback = function () {
+    var ta = $("out"); ta.value = t; ta.removeAttribute("readonly"); ta.focus(); ta.select();
+    var ok = false; try { ok = document.execCommand("copy"); } catch (e) {}
+    ta.setAttribute("readonly", ""); done(ok);
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(t).then(function () { done(true); }, fallback);
+  } else fallback();
+}
+DATA.styles.forEach(function (s) { $("styles").appendChild(tileCard(s, "style")); });
+DATA.motions.forEach(function (m) { $("motions").appendChild(tileCard(m, "motion")); });
+DATA.effects.forEach(function (e) { $("effects").appendChild(tileCard(e, "effect")); });
+DATA.palettes.forEach(function (p) { $("palettes").appendChild(palCard(p)); });
+$("copy").addEventListener("click", copyText);
+$("clear").addEventListener("click", function () { state = { style: null, motions: [], effects: [], palette: null, custom: false }; $("note").value = ""; $("msg").textContent = ""; render(); });
+$("use-custom").addEventListener("click", function () { state.custom = !state.custom; if (state.custom) state.palette = null; render(); });
+["c-bg","c-text","c-primary","c-accent"].forEach(function (id) { $(id).addEventListener("input", function () { if (state.custom) render(); }); });
+$("note").addEventListener("input", function () { $("out").value = buildText(); });
+$("pause").addEventListener("click", function () {
+  var on = document.body.classList.toggle("paused");
+  this.setAttribute("aria-pressed", on ? "true" : "false");
+  this.textContent = on ? "เล่นการเคลื่อนไหว" : "หยุดการเคลื่อนไหว";
+});
+render();
+</script>
+</body>
+</html>

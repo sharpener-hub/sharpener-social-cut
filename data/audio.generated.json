@@ -1,0 +1,238 @@
+{
+  "generated_by": "scripts/make_audio.py",
+  "items": [
+    {
+      "id": "whoosh",
+      "kind": "sfx",
+      "th": "วูช (เปลี่ยนฉาก)",
+      "file": "audio/sfx-whoosh.mp3",
+      "duration_s": 0.8,
+      "tags": [
+        "เปลี่ยนฉาก / ภาพเลื่อนเข้า"
+      ],
+      "use": "เปลี่ยนฉาก / ภาพเลื่อนเข้า",
+      "loop": false,
+      "license": "original",
+      "redistribution": true,
+      "source": "สร้างโดย Sharpener ด้วย scripts/make_audio.py (เสียงสังเคราะห์ ไม่ใช้ตัวอย่างเสียงของผู้อื่น)"
+    },
+    {
+      "id": "swipe",
+      "kind": "sfx",
+      "th": "ปัดสั้น",
+      "file": "audio/sfx-swipe.mp3",
+      "duration_s": 0.28,
+      "tags": [
+        "ข้อความหรือการ์ดเลื่อนเข้าเร็วๆ"
+      ],
+      "use": "ข้อความหรือการ์ดเลื่อนเข้าเร็วๆ",
+      "loop": false,
+      "license": "original",
+      "redistribution": true,
+      "source": "สร้างโดย Sharpener ด้วย scripts/make_audio.py (เสียงสังเคราะห์ ไม่ใช้ตัวอย่างเสียงของผู้อื่น)"
+    },
+    {
+      "id": "pop",
+      "kind": "sfx",
+      "th": "ป๊อป",
+      "file": "audio/sfx-pop.mp3",
+      "duration_s": 0.14,
+      "tags": [
+        "สติกเกอร์ ป้ายเด้ง"
+      ],
+      "use": "สติกเกอร์ ป้ายเด้ง",
+      "loop": false,
+      "license": "original",
+      "redistribution": true,
+      "source": "สร้างโดย Sharpener ด้วย scripts/make_audio.py (เสียงสังเคราะห์ ไม่ใช้ตัวอย่างเสียงของผู้อื่น)"
+    },
+    {
+      "id": "click",
+      "kind": "sfx",
+      "th": "คลิก",
+      "file": "audio/sfx-click.mp3",
+      "duration_s": 0.06,
+      "tags": [
+        "กดปุ่ม ติ๊กถูก"
+      ],
+      "use": "กดปุ่ม ติ๊กถูก",
+      "loop": false,
+      "license": "original",
+      "redistribution": true,
+      "source": "สร้างโดย Sharpener ด้วย scripts/make_audio.py (เสียงสังเคราะห์ ไม่ใช้ตัวอย่างเสียงของผู้อื่น)"
+    },
+    {
+      "id": "ding",
+      "kind": "sfx",
+      "th": "ติ๊ง (กระดิ่ง)",
+      "file": "audio/sfx-ding.mp3",
+      "duration_s": 1.6,
+      "tags": [
+        "ไฮไลต์ เน้นประเด็น"
+      ],
+      "use": "ไฮไลต์ เน้นประเด็น",
+      "loop": false,
+      "license": "original",
+      "redistribution": true,
+      "source": "สร้างโดย Sharpener ด้วย scripts/make_audio.py (เสียงสังเคราะห์ ไม่ใช้ตัวอย่างเสียงของผู้อื่น)"
+    },
+    {
+      "id": "success",
+      "kind": "sfx",
+      "th": "สำเร็จ",
+      "file": "audio/sfx-success.mp3",
+      "duration_s": 1.3,
+      "tags": [
+        "จบขั้นตอน ผลลัพธ์พร้อม"
+      ],
+      "use": "จบขั้นตอน ผลลัพธ์พร้อม",
+      "loop": false,
+      "license": "original",
+      "redistribution": true,
+      "source": "สร้างโดย Sharpener ด้วย scripts/make_audio.py (เสียงสังเคราะห์ ไม่ใช้ตัวอย่างเสียงของผู้อื่น)"
+    },
+    {
+      "id": "riser",
+      "kind": "sfx",
+      "th": "ไรเซอร์ (เร้าอารมณ์)",
+      "file": "audio/sfx-riser.mp3",
+      "duration_s": 2.2,
+      "tags": [
+        "ก่อนเฉลย / ก่อนฮุกใหญ่"
+      ],
+      "use": "ก่อนเฉลย / ก่อนฮุกใหญ่",
+      "loop": false,
+      "license": "original",
+      "redistribution": true,
+      "source": "สร้างโดย Sharpener ด้วย scripts/make_audio.py (เสียงสังเคราะห์ ไม่ใช้ตัวอย่างเสียงของผู้อื่น)"
+    },
+    {
+      "id": "impact",
+      "kind": "sfx",
+      "th": "กระแทก",
+      "file": "audio/sfx-impact.mp3",
+      "duration_s": 1.2,
+      "tags": [
+        "ตอนข้อความพุ่งเข้า ซูมกระแทก"
+      ],
+      "use": "ตอนข้อความพุ่งเข้า ซูมกระแทก",
+      "loop": false,
+      "license": "original",
+      "redistribution": true,
+      "source": "สร้างโดย Sharpener ด้วย scripts/make_audio.py (เสียงสังเคราะห์ ไม่ใช้ตัวอย่างเสียงของผู้อื่น)"
+    },
+    {
+      "id": "typewriter",
+      "kind": "sfx",
+      "th": "พิมพ์ดีด",
+      "file": "audio/sfx-typewriter.mp3",
+      "duration_s": 1.1,
+      "tags": [
+        "ข้อความทยอยขึ้นทีละตัว"
+      ],
+      "use": "ข้อความทยอยขึ้นทีละตัว",
+      "loop": false,
+      "license": "original",
+      "redistribution": true,
+      "source": "สร้างโดย Sharpener ด้วย scripts/make_audio.py (เสียงสังเคราะห์ ไม่ใช้ตัวอย่างเสียงของผู้อื่น)"
+    },
+    {
+      "id": "notify",
+      "kind": "sfx",
+      "th": "แจ้งเตือน",
+      "file": "audio/sfx-notify.mp3",
+      "duration_s": 0.5,
+      "tags": [
+        "ข้อความเด้ง ตัวเลขใหม่"
+      ],
+      "use": "ข้อความเด้ง ตัวเลขใหม่",
+      "loop": false,
+      "license": "original",
+      "redistribution": true,
+      "source": "สร้างโดย Sharpener ด้วย scripts/make_audio.py (เสียงสังเคราะห์ ไม่ใช้ตัวอย่างเสียงของผู้อื่น)"
+    },
+    {
+      "id": "glitch",
+      "kind": "sfx",
+      "th": "กลิตช์",
+      "file": "audio/sfx-glitch.mp3",
+      "duration_s": 0.55,
+      "tags": [
+        "สไตล์ VHS / ไซเบอร์"
+      ],
+      "use": "สไตล์ VHS / ไซเบอร์",
+      "loop": false,
+      "license": "original",
+      "redistribution": true,
+      "source": "สร้างโดย Sharpener ด้วย scripts/make_audio.py (เสียงสังเคราะห์ ไม่ใช้ตัวอย่างเสียงของผู้อื่น)"
+    },
+    {
+      "id": "calm-pad",
+      "kind": "bed",
+      "th": "สงบ นุ่มนวล (แพด)",
+      "file": "audio/bed-calm-pad.mp3",
+      "duration_s": 27.43,
+      "tags": [
+        "สงบ",
+        "ให้ความรู้",
+        "สุขภาพ/สปา"
+      ],
+      "use": "เพลงพื้นหลังลูปได้ต่อเนื่อง",
+      "loop": true,
+      "license": "original",
+      "redistribution": true,
+      "source": "สร้างโดย Sharpener ด้วย scripts/make_audio.py (เสียงสังเคราะห์ ไม่ใช้ตัวอย่างเสียงของผู้อื่น)"
+    },
+    {
+      "id": "bright-pluck",
+      "kind": "bed",
+      "th": "สดใส จังหวะเบา",
+      "file": "audio/bed-bright-pluck.mp3",
+      "duration_s": 17.78,
+      "tags": [
+        "สดใส",
+        "สินค้า",
+        "ไลฟ์สไตล์"
+      ],
+      "use": "เพลงพื้นหลังลูปได้ต่อเนื่อง",
+      "loop": true,
+      "license": "original",
+      "redistribution": true,
+      "source": "สร้างโดย Sharpener ด้วย scripts/make_audio.py (เสียงสังเคราะห์ ไม่ใช้ตัวอย่างเสียงของผู้อื่น)"
+    },
+    {
+      "id": "tech-pulse",
+      "kind": "bed",
+      "th": "เทคโนโลยี พัลส์เบส",
+      "file": "audio/bed-tech-pulse.mp3",
+      "duration_s": 19.2,
+      "tags": [
+        "ล้ำสมัย",
+        "สอนเทค",
+        "ธุรกิจ"
+      ],
+      "use": "เพลงพื้นหลังลูปได้ต่อเนื่อง",
+      "loop": true,
+      "license": "original",
+      "redistribution": true,
+      "source": "สร้างโดย Sharpener ด้วย scripts/make_audio.py (เสียงสังเคราะห์ ไม่ใช้ตัวอย่างเสียงของผู้อื่น)"
+    },
+    {
+      "id": "warm-keys",
+      "kind": "bed",
+      "th": "อบอุ่น คีย์บอร์ด",
+      "file": "audio/bed-warm-keys.mp3",
+      "duration_s": 24.0,
+      "tags": [
+        "อบอุ่น",
+        "เล่าเรื่อง",
+        "คาเฟ่"
+      ],
+      "use": "เพลงพื้นหลังลูปได้ต่อเนื่อง",
+      "loop": true,
+      "license": "original",
+      "redistribution": true,
+      "source": "สร้างโดย Sharpener ด้วย scripts/make_audio.py (เสียงสังเคราะห์ ไม่ใช้ตัวอย่างเสียงของผู้อื่น)"
+    }
+  ]
+}
